@@ -1,6 +1,6 @@
-package com.example.enrollment.repository;
+package com.example.crm.repository;
 
-import com.example.enrollment.model.User;
+import com.example.crm.model.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.example</groupId>
-	<artifactId>student-enrollment</artifactId>
+	<artifactId>crm-system</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>student-enrollment</name>
+	<name>crm-system</name>
 	<description/>
 	<url/>
 	<licenses>

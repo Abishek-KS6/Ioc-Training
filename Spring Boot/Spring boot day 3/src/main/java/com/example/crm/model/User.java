@@ -1,4 +1,4 @@
-package com.example.enrollment.model;
+package com.example.crm.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
@@ -28,7 +28,7 @@ public class User {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
-    private Role role = Role.ROLE_STUDENT;
+    private Role role = Role.ROLE_AGENT;
 
     public User() {
     }

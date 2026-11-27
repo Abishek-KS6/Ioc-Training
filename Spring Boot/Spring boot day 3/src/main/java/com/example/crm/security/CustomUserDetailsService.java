@@ -1,7 +1,7 @@
-package com.example.enrollment.security;
+package com.example.crm.security;
 
-import com.example.enrollment.model.User;
-import com.example.enrollment.repository.UserRepository;
+import com.example.crm.model.User;
+import com.example.crm.repository.UserRepository;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;

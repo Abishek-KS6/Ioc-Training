@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Customers - Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+
+    <div class="card">
+        <h2>Manage Customers (Admin)</h2>
+        <p class="muted">Admins can view and permanently delete customer records.</p>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Name</th>
+                <th>Company</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Assigned Agent</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="c : ${customers}">
+                <td><a th:href="@{/customers/{id}(id=${c.id})}" th:text="${c.name}">Customer</a></td>
+                <td th:text="${c.company}">Company</td>
+                <td th:text="${c.email}">email@example.com</td>
+                <td><span class="badge badge-success" th:text="${c.status}">LEAD</span></td>
+                <td th:text="${c.assignedAgent != null ? c.assignedAgent.fullName : 'Unassigned'}">Agent</td>
+                <td>
+                    <form th:action="@{/admin/customers/{id}/delete(id=${c.id})}" method="post" style="margin:0;">
+                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

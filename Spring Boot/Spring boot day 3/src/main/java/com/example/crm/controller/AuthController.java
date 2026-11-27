@@ -1,6 +1,6 @@
-package com.example.enrollment.controller;
+package com.example.crm.controller;
 
-import com.example.enrollment.service.UserService;
+import com.example.crm.service.UserService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -41,8 +41,8 @@ public class AuthController {
             return "register";
         }
         try {
-            userService.registerStudent(form.getUsername(), form.getPassword(), form.getFullName());
-            redirectAttributes.addFlashAttribute("successMessage", "Registration successful! You can now log in.");
+            userService.registerAgent(form.getUsername(), form.getPassword(), form.getFullName());
+            redirectAttributes.addFlashAttribute("successMessage", "Agent account created! You can now log in.");
             return "redirect:/login";
         } catch (IllegalArgumentException ex) {
             model.addAttribute("errorMessage", ex.getMessage());

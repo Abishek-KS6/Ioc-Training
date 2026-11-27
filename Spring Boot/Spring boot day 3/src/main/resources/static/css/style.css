@@ -160,15 +160,20 @@ label {
 
 input[type="text"],
 input[type="password"],
-input[type="number"] {
+input[type="email"],
+input[type="number"],
+select,
+textarea {
     width: 100%;
     padding: 0.55rem 0.75rem;
     border: 1px solid var(--border);
     border-radius: 6px;
     font-size: 0.95rem;
+    font-family: inherit;
+    background: #fff;
 }
 
-input:focus {
+input:focus, select:focus, textarea:focus {
     outline: 2px solid rgba(37, 99, 235, 0.25);
     border-color: var(--primary);
 }
