@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Courses - Student Enrollment</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+
+    <div class="card">
+        <h2>Available Courses</h2>
+        <p class="muted">Browse courses and enroll if seats are available.</p>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Code</th>
+                <th>Title</th>
+                <th>Instructor</th>
+                <th>Credits</th>
+                <th>Seats</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${courses}">
+                <td><strong th:text="${item.course.code}">CS101</strong></td>
+                <td th:text="${item.course.title}">Course Title</td>
+                <td th:text="${item.course.instructor}">Instructor</td>
+                <td th:text="${item.course.credits}">3</td>
+                <td th:text="${item.enrolledCount} + ' / ' + ${item.course.capacity}">0 / 30</td>
+                <td>
+                    <span th:if="${item.enrolled}" class="badge badge-success">Enrolled</span>
+                    <span th:if="${!item.enrolled and item.availableSeats() == 0}" class="badge badge-muted">Full</span>
+                    <form th:if="${!item.enrolled and item.availableSeats() > 0}"
+                          th:action="@{/enrollments/enroll/{id}(id=${item.course.id})}"
+                          method="post" style="margin:0;">
+                        <button type="submit" class="btn btn-sm">Enroll</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>All Enrollments - Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+
+    <div class="card">
+        <h2>All Student Enrollments</h2>
+
+        <p th:if="${#lists.isEmpty(enrollments)}" class="muted">No enrollments yet.</p>
+
+        <table th:if="${!#lists.isEmpty(enrollments)}">
+            <thead>
+            <tr>
+                <th>Student</th>
+                <th>Username</th>
+                <th>Course</th>
+                <th>Title</th>
+                <th>Enrolled On</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="enr : ${enrollments}">
+                <td th:text="${enr.student.fullName}">Student Name</td>
+                <td th:text="${enr.student.username}">student</td>
+                <td><strong th:text="${enr.course.code}">CS101</strong></td>
+                <td th:text="${enr.course.title}">Course Title</td>
+                <td th:text="${#temporals.format(enr.enrolledAt, 'yyyy-MM-dd HH:mm')}">2026-01-01</td>
+                <td>
+                    <form th:action="@{/admin/enrollments/{id}/drop(id=${enr.id})}" method="post" style="margin:0;">
+                        <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

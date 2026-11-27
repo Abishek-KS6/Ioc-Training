@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Student Enrollment</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+    <div class="card">
+        <h2 th:text="'Welcome, ' + ${currentUser.fullName}">Welcome</h2>
+        <p class="muted">
+            Signed in as <strong th:text="${currentUser.username}">user</strong>
+            (<span th:text="${currentUser.role}">ROLE_STUDENT</span>)
+        </p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="label">Available Courses</div>
+            <div class="value" th:text="${#lists.size(courses)}">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="label">My Enrollments</div>
+            <div class="value" th:text="${#lists.size(myEnrollments)}">0</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Quick Actions</h3>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <a th:href="@{/courses}" class="btn">Browse &amp; Enroll in Courses</a>
+            <a th:href="@{/enrollments/my}" class="btn btn-secondary">View My Enrollments</a>
+            <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/courses}" class="btn">Manage Courses (Admin)</a>
+            <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/enrollments}" class="btn btn-secondary">All Enrollments (Admin)</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

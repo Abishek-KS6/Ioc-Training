@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Courses - Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+
+    <div class="card">
+        <h2>Add New Course</h2>
+        <form th:action="@{/admin/courses}" th:object="${newCourse}" method="post">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="code">Course Code</label>
+                    <input type="text" id="code" th:field="*{code}" placeholder="e.g. CS305" required>
+                    <div class="field-error" th:if="${#fields.hasErrors('code')}" th:errors="*{code}"></div>
+                </div>
+                <div class="form-group">
+                    <label for="title">Title</label>
+                    <input type="text" id="title" th:field="*{title}" placeholder="e.g. Operating Systems" required>
+                    <div class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+                </div>
+                <div class="form-group">
+                    <label for="instructor">Instructor</label>
+                    <input type="text" id="instructor" th:field="*{instructor}" placeholder="e.g. Dr. Linus" required>
+                    <div class="field-error" th:if="${#fields.hasErrors('instructor')}" th:errors="*{instructor}"></div>
+                </div>
+                <div class="form-group">
+                    <label for="credits">Credits</label>
+                    <input type="number" id="credits" th:field="*{credits}" min="1" max="10" required>
+                    <div class="field-error" th:if="${#fields.hasErrors('credits')}" th:errors="*{credits}"></div>
+                </div>
+                <div class="form-group">
+                    <label for="capacity">Capacity</label>
+                    <input type="number" id="capacity" th:field="*{capacity}" min="1" max="500" required>
+                    <div class="field-error" th:if="${#fields.hasErrors('capacity')}" th:errors="*{capacity}"></div>
+                </div>
+            </div>
+            <button type="submit" class="btn">Create Course</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Existing Courses</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Code</th>
+                <th>Title</th>
+                <th>Instructor</th>
+                <th>Credits</th>
+                <th>Enrolled / Capacity</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${courses}">
+                <td><strong th:text="${item.course.code}">CS101</strong></td>
+                <td th:text="${item.course.title}">Course Title</td>
+                <td th:text="${item.course.instructor}">Instructor</td>
+                <td th:text="${item.course.credits}">3</td>
+                <td th:text="${item.enrolledCount} + ' / ' + ${item.course.capacity}">0 / 30</td>
+                <td>
+                    <form th:action="@{/admin/courses/{id}/delete(id=${item.course.id})}" method="post" style="margin:0;">
+                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
