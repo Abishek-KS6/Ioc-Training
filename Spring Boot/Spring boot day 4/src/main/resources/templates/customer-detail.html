@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Details - CRM System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+
+    <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem;">
+            <div>
+                <h2 th:text="${customer.name}">Customer Name</h2>
+                <p class="muted" style="margin:0;">
+                    <span th:text="${customer.company}">Company</span> &bull;
+                    <span th:text="${customer.email}">email@example.com</span> &bull;
+                    <span th:text="${customer.phone}">555-0100</span>
+                </p>
+                <p class="muted" style="margin-top:0.35rem;">
+                    Assigned Agent: <strong th:text="${customer.assignedAgent != null ? customer.assignedAgent.fullName : 'Unassigned'}">Agent</strong>
+                </p>
+            </div>
+            <form th:action="@{/customers/{id}/status(id=${customer.id})}" method="post" style="display:flex; gap:0.5rem; align-items:center;">
+                <select name="status" style="width:auto;">
+                    <option th:each="st : ${statuses}"
+                            th:value="${st}"
+                            th:text="${st}"
+                            th:selected="${st == customer.status}">LEAD</option>
+                </select>
+                <button type="submit" class="btn btn-sm">Update Status</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Log Interaction</h3>
+        <form th:action="@{/customers/{id}/interactions(id=${customer.id})}" th:object="${interactionForm}" method="post">
+            <div class="form-group">
+                <label for="type">Type</label>
+                <select id="type" th:field="*{type}" style="max-width:220px;">
+                    <option th:each="t : ${interactionTypes}" th:value="${t}" th:text="${t}">NOTE</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="notes">Notes</label>
+                <textarea id="notes" th:field="*{notes}" rows="3" placeholder="Summary of call, email, or meeting..." required></textarea>
+            </div>
+            <button type="submit" class="btn">Save Interaction</button>
+            <a th:href="@{/customers}" class="btn btn-secondary">Back to Customers</a>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>Interaction History</h3>
+        <p th:if="${#lists.isEmpty(interactions)}" class="muted">No interactions recorded yet.</p>
+
+        <table th:if="${!#lists.isEmpty(interactions)}">
+            <thead>
+            <tr>
+                <th>Type</th>
+                <th>Notes</th>
+                <th>Logged By</th>
+                <th>Date</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${interactions}">
+                <td><span class="badge badge-student" th:text="${item.type}">NOTE</span></td>
+                <td th:text="${item.notes}">Notes</td>
+                <td th:text="${item.agent.fullName}">Agent</td>
+                <td th:text="${#temporals.format(item.createdAt, 'yyyy-MM-dd HH:mm')}">2026-01-01</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

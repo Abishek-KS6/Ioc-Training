@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>All Interactions - Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+    <div class="card">
+        <h2>All Customer Interactions (Admin)</h2>
+        <p th:if="${#lists.isEmpty(interactions)}" class="muted">No interactions logged yet.</p>
+
+        <table th:if="${!#lists.isEmpty(interactions)}">
+            <thead>
+            <tr>
+                <th>Customer</th>
+                <th>Type</th>
+                <th>Notes</th>
+                <th>Agent</th>
+                <th>Date</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${interactions}">
+                <td><a th:href="@{/customers/{id}(id=${item.customer.id})}" th:text="${item.customer.name}">Customer</a></td>
+                <td><span class="badge badge-student" th:text="${item.type}">NOTE</span></td>
+                <td th:text="${item.notes}">Notes</td>
+                <td th:text="${item.agent.fullName}">Agent</td>
+                <td th:text="${#temporals.format(item.createdAt, 'yyyy-MM-dd HH:mm')}">2026-01-01</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - CRM System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+    <div class="card">
+        <h2 th:text="'Welcome, ' + ${currentUser.fullName}">Welcome</h2>
+        <p class="muted">
+            Signed in as <strong th:text="${currentUser.username}">user</strong>
+            (<span th:text="${currentUser.role}">ROLE_AGENT</span>)
+        </p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="label">Total Customers</div>
+            <div class="value" th:text="${totalCustomers}">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="label">Active</div>
+            <div class="value" th:text="${activeCount}">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="label">Prospects</div>
+            <div class="value" th:text="${prospectCount}">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="label">Leads</div>
+            <div class="value" th:text="${leadCount}">0</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Quick Actions</h3>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <a th:href="@{/customers}" class="btn">View &amp; Add Customers</a>
+            <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/customers}" class="btn btn-secondary">Manage Customers (Admin)</a>
+            <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/interactions}" class="btn btn-secondary">All Interactions (Admin)</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Recent Interactions</h3>
+        <p th:if="${#lists.isEmpty(recentInteractions)}" class="muted">No interactions logged yet.</p>
+        <table th:if="${!#lists.isEmpty(recentInteractions)}">
+            <thead>
+            <tr>
+                <th>Customer</th>
+                <th>Type</th>
+                <th>Notes</th>
+                <th>Agent</th>
+                <th>Date</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${recentInteractions}">
+                <td>
+                    <a th:href="@{/customers/{id}(id=${item.customer.id})}" th:text="${item.customer.name}">Customer</a>
+                </td>
+                <td><span class="badge badge-student" th:text="${item.type}">NOTE</span></td>
+                <td th:text="${item.notes}">Notes</td>
+                <td th:text="${item.agent.fullName}">Agent</td>
+                <td th:text="${#temporals.format(item.createdAt, 'yyyy-MM-dd HH:mm')}">2026-01-01</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

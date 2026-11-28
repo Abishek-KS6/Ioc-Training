@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Access Denied</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container">
+    <div class="card">
+        <h2>Access Denied (403)</h2>
+        <p class="muted">You do not have permission to view this page.</p>
+        <a th:href="@{/dashboard}" class="btn">Back to Dashboard</a>
+    </div>
+</div>
+</body>
+</html>
