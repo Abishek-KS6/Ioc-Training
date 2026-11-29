@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Customers - CRM System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+
+    <div class="card">
+        <h2>Add New Customer</h2>
+        <form th:action="@{/customers}" th:object="${newCustomer}" method="post">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" th:field="*{name}" placeholder="e.g. Jane Doe" required>
+                    <div class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" th:field="*{email}" placeholder="jane@company.com" required>
+                    <div class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="text" id="phone" th:field="*{phone}" placeholder="+1-555-0199">
+                </div>
+                <div class="form-group">
+                    <label for="company">Company</label>
+                    <input type="text" id="company" th:field="*{company}" placeholder="Acme Corp">
+                </div>
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select id="status" th:field="*{status}">
+                        <option th:each="st : ${statuses}" th:value="${st}" th:text="${st}">LEAD</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn">Add Customer</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Customer Directory</h2>
+        <form th:action="@{/customers}" method="get" style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:1rem;">
+            <input type="text" name="q" th:value="${searchQuery}" placeholder="Search name, email, or company..." style="flex:1; min-width:220px;">
+            <select name="status" style="width:auto;">
+                <option value="">All Statuses</option>
+                <option th:each="st : ${statuses}"
+                        th:value="${st}"
+                        th:text="${st}"
+                        th:selected="${st == selectedStatus}">LEAD</option>
+            </select>
+            <button type="submit" class="btn btn-sm">Filter</button>
+            <a th:href="@{/customers}" class="btn btn-secondary btn-sm">Reset</a>
+        </form>
+        <p th:if="${#lists.isEmpty(customers)}" class="muted">No customers found.</p>
+
+        <table th:if="${!#lists.isEmpty(customers)}">
+            <thead>
+            <tr>
+                <th>Name</th>
+                <th>Company</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Status</th>
+                <th>Owner</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="c : ${customers}">
+                <td><strong th:text="${c.name}">Customer Name</strong></td>
+                <td th:text="${c.company}">Company</td>
+                <td th:text="${c.email}">email@example.com</td>
+                <td th:text="${c.phone}">555-0100</td>
+                <td><span class="badge badge-success" th:text="${c.status}">LEAD</span></td>
+                <td th:text="${c.assignedAgent != null ? c.assignedAgent.fullName : 'Unassigned'}">Agent</td>
+                <td>
+                    <a th:href="@{/customers/{id}(id=${c.id})}" class="btn btn-sm">Details</a>
+                    <a th:href="@{/customers/{id}/edit(id=${c.id})}" class="btn btn-secondary btn-sm">Edit</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

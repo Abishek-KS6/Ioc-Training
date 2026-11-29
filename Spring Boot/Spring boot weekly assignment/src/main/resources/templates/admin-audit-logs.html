@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Security Audit Logs - Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+    <div class="card">
+        <h2>Security &amp; CRM Audit Logs</h2>
+        <p class="muted">Recent authentication, authorization, and data modification events (up to 100 most recent).</p>
+
+        <p th:if="${#lists.isEmpty(logs)}" class="muted">No audit events recorded yet.</p>
+
+        <table th:if="${!#lists.isEmpty(logs)}">
+            <thead>
+            <tr>
+                <th>Timestamp</th>
+                <th>Username</th>
+                <th>Action</th>
+                <th>Details</th>
+                <th>IP Address</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="log : ${logs}">
+                <td th:text="${#temporals.format(log.createdAt, 'yyyy-MM-dd HH:mm:ss')}">2026-01-01</td>
+                <td><strong th:text="${log.username}">user</strong></td>
+                <td><span class="badge badge-student" th:text="${log.action}">ACTION</span></td>
+                <td th:text="${log.details}">Details</td>
+                <td th:text="${log.ipAddress}">127.0.0.1</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

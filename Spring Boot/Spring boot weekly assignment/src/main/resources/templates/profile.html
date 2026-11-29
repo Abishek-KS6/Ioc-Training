@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile - CRM System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+
+    <div class="card">
+        <h2>My Profile</h2>
+        <p><strong>Full Name:</strong> <span th:text="${currentUser.fullName}">Name</span></p>
+        <p><strong>Username:</strong> <span th:text="${currentUser.username}">username</span></p>
+        <p><strong>Role:</strong> <span class="badge badge-student" th:text="${currentUser.role}">ROLE_AGENT</span></p>
+    </div>
+
+    <div class="card">
+        <h3>Change Password</h3>
+        <form th:action="@{/profile/password}" th:object="${passwordForm}" method="post">
+            <div class="form-group">
+                <label for="currentPassword">Current Password</label>
+                <input type="password" id="currentPassword" th:field="*{currentPassword}" required>
+                <div class="field-error" th:if="${#fields.hasErrors('currentPassword')}" th:errors="*{currentPassword}"></div>
+            </div>
+            <div class="form-group">
+                <label for="newPassword">New Password</label>
+                <input type="password" id="newPassword" th:field="*{newPassword}" required>
+                <small class="muted">At least 8 characters with uppercase, lowercase, digit, and special character.</small>
+                <div class="field-error" th:if="${#fields.hasErrors('newPassword')}" th:errors="*{newPassword}"></div>
+            </div>
+            <button type="submit" class="btn">Update Password</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

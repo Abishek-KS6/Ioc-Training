@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Users - Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+
+    <div class="card">
+        <h2>User Account Management (Admin)</h2>
+        <p class="muted">Enable/disable user accounts or unlock accounts locked by failed login attempts.</p>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Username</th>
+                <th>Full Name</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Failed Attempts</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="u : ${users}">
+                <td><strong th:text="${u.username}">user</strong></td>
+                <td th:text="${u.fullName}">Full Name</td>
+                <td><span class="badge badge-student" th:text="${u.role}">ROLE_AGENT</span></td>
+                <td>
+                    <span th:if="${u.enabled}" class="badge badge-success">ACTIVE</span>
+                    <span th:if="${!u.enabled}" class="badge badge-admin">DISABLED</span>
+                    <span th:if="${loginAttemptService.isAccountLocked(u)}" class="badge badge-admin">LOCKED</span>
+                </td>
+                <td th:text="${u.failedLoginAttempts}">0</td>
+                <td style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                    <form th:if="${u.username != currentUser.username}"
+                          th:action="@{/admin/users/{id}/toggle-enabled(id=${u.id})}" method="post" style="margin:0;">
+                        <button type="submit" class="btn btn-secondary btn-sm"
+                                th:text="${u.enabled ? 'Disable' : 'Enable'}">Toggle</button>
+                    </form>
+                    <form th:if="${loginAttemptService.isAccountLocked(u) or u.failedLoginAttempts > 0}"
+                          th:action="@{/admin/users/{id}/unlock(id=${u.id})}" method="post" style="margin:0;">
+                        <button type="submit" class="btn btn-sm">Unlock</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
